@@ -1,0 +1,212 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 5%;
+    --foreground: 40 30% 93%;
+    --card: 222 38% 8%;
+    --card-foreground: 40 30% 93%;
+    --popover: 222 40% 7%;
+    --popover-foreground: 40 30% 93%;
+    --primary: 40 58% 62%;
+    --primary-foreground: 222 47% 6%;
+    --secondary: 222 28% 13%;
+    --secondary-foreground: 40 30% 93%;
+    --muted: 222 26% 12%;
+    --muted-foreground: 40 12% 66%;
+    --accent: 222 30% 16%;
+    --accent-foreground: 40 30% 93%;
+    --destructive: 0 62% 46%;
+    --destructive-foreground: 40 30% 96%;
+    --border: 40 16% 22%;
+    --input: 40 16% 22%;
+    --ring: 40 58% 62%;
+    --chart-1: 40 58% 62%;
+    --chart-2: 174 45% 48%;
+    --chart-3: 0 58% 52%;
+    --chart-4: 265 40% 62%;
+    --chart-5: 205 55% 58%;
+    --radius: 0.75rem;
+    --font-heading: "Cairo", "Noto Sans Arabic", sans-serif;
+    --font-body: "Noto Sans Arabic", "Cairo", sans-serif;
+    --font-display: "Cairo", "Noto Sans Arabic", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    --gold: 40 58% 62%;
+    --ink: 222 47% 5%;
+    --sidebar-background: 222 40% 7%;
+    --sidebar-foreground: 40 30% 93%;
+    --sidebar-primary: 40 58% 62%;
+    --sidebar-primary-foreground: 222 47% 6%;
+    --sidebar-accent: 222 30% 14%;
+    --sidebar-accent-foreground: 40 30% 93%;
+    --sidebar-border: 40 16% 22%;
+    --sidebar-ring: 40 58% 62%;
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    direction: rtl;
+  }
+
+  body {
+    direction: rtl;
+    text-align: right;
+    font-family: "Noto Sans Arabic", "Cairo", sans-serif;
+  }
+
+  button, input, textarea, select { font-family: inherit; }
+  input[type="number"], input[inputmode="numeric"], .font-mono { direction: ltr; unicode-bidi: isolate; }
+  .ltr, canvas, pre, code { direction: ltr; unicode-bidi: isolate; }
+  .text-left { text-align: right; }
+  .text-right { text-align: left; }
+  .tracking-wide, .tracking-wider, .tracking-widest, [class*="tracking-["] { letter-spacing: normal; }
+  .lucide-arrow-left, .lucide-arrow-right { transform: scaleX(-1); }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    background-image:
+      radial-gradient(1100px 700px at 82% -10%, hsl(40 58% 62% / 0.13), transparent 60%),
+      radial-gradient(900px 700px at 8% 105%, hsl(210 60% 40% / 0.16), transparent 62%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: hsl(40 58% 62% / 0.28);
+  }
+
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(222 40% 7%);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(40 16% 26%);
+    border-radius: 99px;
+  }
+}
+
+@layer components {
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.32;
+    mix-blend-mode: overlay;
+    background-image: url("/assets/images/noise.svg");
+  }
+
+  .gold-text {
+    background: linear-gradient(120deg, #f6e6bf 0%, #d8b26a 42%, #a8813c 72%, #f0d9a0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .panel {
+    @apply rounded-2xl border border-border/70 bg-card/80 backdrop-blur-xl;
+    box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 font-semibold tracking-wide transition-all duration-300;
+    color: hsl(222 47% 7%);
+    background: linear-gradient(135deg, #f3e0b4 0%, #d8b26a 45%, #b98f45 100%);
+    box-shadow: 0 14px 40px -18px rgba(216, 178, 106, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+  .btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 50px -18px rgba(216, 178, 106, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+  .btn-gold:disabled {
+    opacity: 0.45;
+    transform: none;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  .btn-ghost-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border px-6 py-3 font-medium tracking-wide transition-all duration-300;
+    border-color: hsl(40 30% 34% / 0.8);
+    color: hsl(40 40% 82%);
+    background: hsl(222 40% 8% / 0.6);
+  }
+  .btn-ghost-gold:hover {
+    border-color: hsl(40 58% 62% / 0.9);
+    background: hsl(40 58% 62% / 0.1);
+    transform: translateY(-2px);
+  }
+
+  .label-caps {
+    @apply text-[11px] font-semibold uppercase;
+    letter-spacing: 0.34em;
+  }
+
+  .hairline {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(40 30% 40% / 0.6), transparent);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .animate-rise {
+    animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-fade {
+    animation: fade 0.8s ease both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    box-shadow: 0 0 0 0 hsl(40 58% 62% / 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 14px hsl(40 58% 62% / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 hsl(40 58% 62% / 0);
+  }
+}
+
+.pulse-ring {
+  animation: pulseRing 2.4s infinite;
+}
